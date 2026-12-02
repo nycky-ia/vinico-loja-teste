@@ -102,7 +102,7 @@ img{display:block;max-width:100%}
 .x{width:38px;height:38px;border-radius:50%;border:1px solid var(--linha);background:none;font-size:20px}
 .itens{flex:1;overflow:auto;padding:8px 22px}
 .linha-it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--linha);align-items:center}
-.linha-it img{width:64px;height:80px;object-fit:cover}
+.linha-it img{width:64px;height:80px;object-fit:contain;background:#1a060d;padding:4px}
 .linha-it .nm{font:400 14.5px/1.3 var(--serif);color:var(--creme)}
 .linha-it .pu{font-size:13px;color:var(--suave);margin-top:4px}
 .linha-it .mini{display:flex;align-items:center;gap:8px;margin-top:8px}
@@ -154,6 +154,8 @@ label.c input:focus{border-color:var(--ouro);outline:0}
 .ok-pedido .selo{width:86px;height:86px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:rgba(19,132,74,.15);border:1px solid var(--verde);color:#5fd394;font-size:38px}
 .ok-pedido h1{font:400 34px/1.2 var(--serif);color:var(--creme)}
 .ok-pedido p{color:var(--suave);line-height:1.7;margin-top:14px}
+.loja-recebe{text-align:left;margin-top:44px}.loja-recebe .rot-l{font:700 11px Lato;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
+.loja-recebe pre{white-space:pre-wrap;font:13.5px/1.6 ui-monospace,Menlo,monospace;color:var(--creme);background:var(--noite);border:1px solid var(--linha);padding:16px;margin-top:6px}
 .ok-pedido .num{font:700 15px Lato;letter-spacing:.12em;color:var(--ouro);margin-top:18px}
 
 /* idade */
@@ -167,6 +169,88 @@ label.c input:focus{border-color:var(--ouro);outline:0}
 
 .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,200%);visibility:hidden;background:var(--creme);color:var(--vinho);font-weight:700;padding:13px 22px;border-radius:999px;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);transition:transform .35s;font-size:14.5px;white-space:nowrap}
 .toast.on{transform:translate(-50%,0);visibility:visible}
+
+/* palco das fotos: garrafa sem fundo sobre luz suave na paleta */
+.palco{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;perspective:900px;cursor:pointer;
+  background:radial-gradient(62% 48% at 50% 40%,var(--brilho,rgba(201,164,106,.20)) 0%,rgba(29,7,15,0) 70%),linear-gradient(180deg,#1f0811 0%,#14050b 100%)}
+.palco::after{content:"";position:absolute;left:24%;right:24%;bottom:6.5%;height:4.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));transition:transform .5s,opacity .5s}
+.palco[data-cat="Tintos"]{--brilho:rgba(200,80,110,.30)}
+.palco[data-cat="Brancos"]{--brilho:rgba(236,205,140,.26)}
+.palco[data-cat="Rosés"]{--brilho:rgba(242,182,201,.28)}
+.palco[data-cat="Espumantes"]{--brilho:rgba(226,196,130,.30)}
+.palco[data-cat="Acessórios"]{--brilho:rgba(246,238,230,.16)}
+.palco .gar{position:absolute;inset:7% 12% 8%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.palco .gar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 16px 14px rgba(0,0,0,.5));transition:opacity .5s}
+.palco .gar img.b{opacity:0}
+.palco.antiga .gar{inset:0}.palco.antiga .gar img{object-fit:cover;filter:none}.palco.antiga::after{display:none}
+.card:hover .palco .gar{transform:translateY(-7px) rotateY(var(--ry,0deg)) rotateZ(var(--rz,-1.5deg))}
+.card:hover .palco::after{transform:scaleX(.82);opacity:.7}
+.card:hover .palco.tem2 .gar img.a{opacity:0}.card:hover .palco.tem2 .gar img.b{opacity:1}
+.palco .pts{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:5px;z-index:2}
+.palco .pts i{width:5px;height:5px;border-radius:50%;background:rgba(246,238,230,.3);transition:background .3s}
+.palco .pts i:first-child{background:var(--ouro)}
+.card:hover .palco .pts i:first-child{background:rgba(246,238,230,.3)}.card:hover .palco .pts i:nth-child(2){background:var(--ouro)}
+@media (hover:none){.palco .pts{display:none}}
+@media (prefers-reduced-motion:reduce){.palco .gar,.palco .gar img{transition:none}.card:hover .palco .gar{transform:none}}
+
+/* galeria da página do produto */
+.galeria{display:grid;gap:12px}
+.galeria .palco{border:1px solid var(--linha);cursor:zoom-in}
+.galeria .palco .gar{inset:6% 14% 8%;transition:transform .25s}
+.galeria .palco.zoom .gar{transform:scale(2.1)}
+.galeria .palco.zoom::after{opacity:0}
+.galeria .dica{position:absolute;right:10px;top:10px;z-index:2;font-size:11.5px;letter-spacing:.06em;color:var(--suave);background:rgba(20,4,10,.7);padding:5px 9px;border:1px solid var(--linha);pointer-events:none}
+.miniaturas{display:flex;gap:10px}
+.miniaturas button{width:74px;aspect-ratio:4/5;border:1px solid var(--linha);padding:0;background:#1a060d;overflow:hidden;opacity:.6;transition:opacity .2s,border-color .2s}
+.miniaturas button.on{opacity:1;border-color:var(--ouro)}
+.miniaturas img{width:100%;height:100%;object-fit:contain;padding:6px}
+@media (hover:none){.galeria .dica{display:none}}
+
+/* chamada da recomendação */
+.ajuda{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin:6px 0 8px;padding:22px 26px;border:1px solid var(--linha);
+  background:radial-gradient(120% 140% at 0% 0%,rgba(92,11,38,.65),rgba(29,7,15,.9) 60%)}
+.ajuda h2{font:400 clamp(20px,2.4vw,26px)/1.25 var(--serif);color:var(--creme)}
+.ajuda p{color:var(--suave);font-size:14.5px;margin-top:6px;line-height:1.55}
+.ajuda .bts{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:760px){.ajuda{grid-template-columns:1fr;padding:20px}}
+
+/* questionário */
+.quiz{max-width:760px;margin:0 auto;padding:36px 0 90px}
+.quiz .grupo{margin-bottom:26px}.quiz .grupo h2{font:700 13px Lato;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-bottom:12px}
+.quiz .grupo .ops{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.quiz .grupo .op{padding:14px 16px}
+.quiz .nav{align-items:center}
+.quiz .barra{height:3px;background:rgba(255,255,255,.1);margin-bottom:28px}
+.quiz .barra i{display:block;height:100%;background:var(--ouro);transition:width .35s}
+.quiz .passo{font:700 11.5px Lato;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
+.quiz h1{font:400 clamp(26px,3.4vw,38px)/1.2 var(--serif);color:var(--creme);margin:10px 0 24px}
+.quiz .ops{display:grid;gap:10px}
+.quiz .op{text-align:left;border:1px solid var(--linha);background:var(--card);padding:18px;transition:border-color .2s,transform .2s}
+.quiz .op:hover{border-color:var(--rosa);transform:translateY(-2px)}
+.quiz .op.on{border-color:var(--rosa);background:rgba(242,182,201,.16)}.quiz .op.on b{color:var(--rosa)}
+.quiz .op b{display:block;color:var(--creme);font-size:16px}
+.quiz .op small{display:block;color:var(--suave);font-size:13px;margin-top:4px;line-height:1.4}
+.quiz .nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-size:14px;color:var(--suave)}
+.quiz .nav button:not(.btn){background:none;border:0;text-decoration:underline;color:var(--suave)}
+.sug-cab{padding:36px 0 10px}
+.sug-cab .rot{font:700 11.5px Lato;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
+.sug-cab h1{font:400 clamp(26px,3.6vw,42px)/1.2 var(--serif);color:var(--creme);margin:10px 0 8px}
+.sug-cab p{color:var(--suave);line-height:1.6;max-width:680px}
+.sug-lista{display:grid;gap:14px;margin:22px 0}
+.sug{display:grid;grid-template-columns:150px 1fr auto;gap:22px;align-items:center;background:var(--card);border:1px solid var(--linha);padding:14px 22px 14px 14px}
+.sug .palco{aspect-ratio:4/5}
+.sug .papel{font:700 11px Lato;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro)}
+.sug h3{font:400 19px/1.3 var(--serif);color:var(--creme);margin:6px 0}
+.sug .porque{color:var(--suave);font-size:14.5px;line-height:1.55}
+.sug .lado{text-align:right;min-width:130px}
+.sug .q{font-size:13px;color:var(--suave)}
+.sug .v{font:700 20px Lato;color:var(--creme);margin:4px 0 10px}
+.sug .alt{font-size:13px;color:var(--suave);text-decoration:underline;background:none;border:0}
+@media (max-width:700px){.sug{grid-template-columns:96px 1fr;padding:12px}.sug .lado{grid-column:1/-1;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}.sug .v{margin:0}}
+.sug-total{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--linha);padding:20px 0 6px}
+.sug-total .t{font:700 22px Lato;color:var(--creme)}
+.sug-total small{display:block;color:var(--suave);font-size:13px;font-weight:400}
+.sug-total .bts{display:flex;gap:10px;flex-wrap:wrap}
+.sug-nota{font-size:12.5px;color:#9c868c;line-height:1.6;margin:14px 0 90px}
 footer{border-top:1px solid var(--linha);padding:26px 0 40px;font-size:12.5px;color:#8d777d;line-height:1.7}
 </style>
 </head>
@@ -176,6 +260,7 @@ footer{border-top:1px solid var(--linha);padding:26px 0 40px;font-size:12.5px;co
   <div class="cx">
     <a class="logo" href="#/"><img src="logo.jpg" alt=""><span><b>Vinico</b><span>loja online</span></span></a>
     <a class="voltar" href="https://nycky-ia.github.io/vinico-adega/">← Voltar ao site</a>
+    <a class="icone" href="#/sugestao" id="bt-sug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.2 5.2L20 9l-4.3 3.8L17 19l-5-3-5 3 1.3-6.2L4 9l5.8-.8z"/></svg><span class="rot-t">Me ajuda a escolher</span></a>
     <button class="icone" id="bt-conta" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="rot-t" id="nome-conta">Entrar</span></button>
     <button class="icone" id="bt-carrinho" type="button" aria-label="Carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="rot-t">Carrinho</span><span class="qtd" id="qtd">0</span></button>
   </div>
@@ -205,21 +290,36 @@ footer{border-top:1px solid var(--linha);padding:26px 0 40px;font-size:12.5px;co
 <div class="toast" id="toast"></div>
 
 <script src="produtos.js"></script>
+<script src="fotos.js" onerror="window.FOTOS={}"></script>
 <script>
 (function(){
 const P = window.PRODUTOS, porId = Object.fromEntries(P.map(p => [p.id, p]));
 const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const PIX_DESC = 0.05;               // 5% de desconto no Pix (simulado)
-const FRETES = [
-  { id: "retirar", n: "Retirar na loja", d: "Meia Praia, Itapema · pronto em até 1 hora", v: 0 },
-  { id: "itapema", n: "Entrega em Itapema", d: "Hoje, em até 2 horas", v: 15 },
-  { id: "portobelo", n: "Entrega em Porto Belo e Bombinhas", d: "Hoje ou amanhã", v: 25 },
-];
+// Frete simulado pelo CEP: motoboy na região, Correios para o resto do Brasil, retirada grátis
+const RETIRADA = { id: "retirar", n: "Retirar na loja", d: "Meia Praia, Itapema · pronto em até 1 hora", v: 0, acao: "SEPARAR PARA RETIRADA NA LOJA" };
+const REGIAO = [[88220, 88220, "Itapema", 15, "Hoje, em até 2 horas"], [88210, 88219, "Porto Belo e Bombinhas", 25, "Hoje ou amanhã"], [88200, 88209, "Tijucas", 30, "Hoje ou amanhã"], [88330, 88349, "Balneário Camboriú", 30, "Hoje ou amanhã"]];
+const CORREIOS = { 0: [38, 62, 7, 3], 1: [38, 62, 7, 3], 2: [42, 68, 8, 4], 3: [42, 68, 8, 4], 4: [55, 90, 10, 5], 5: [58, 95, 11, 5], 6: [62, 105, 12, 6], 7: [52, 85, 9, 4], 8: [28, 45, 5, 2], 9: [35, 55, 6, 3] };
+function calcFretes(cep) {
+  const ops = [RETIRADA]; if (!cep || cep.length !== 8) return ops;
+  const c = +cep.slice(0, 5), g = Math.max(1, Object.entries(carrinho).reduce((a, [id, q]) => a + (porId[id]?.cat === "Acessórios" ? 0 : q), 0));
+  const r = REGIAO.find(x => c >= x[0] && c <= x[1]);
+  if (r) ops.push({ id: "motoboy", n: `Motoboy · ${r[2]}`, d: r[4], v: r[3], acao: "CHAMAR MOTOBOY" });
+  else { const t = CORREIOS[cep[0]]; ops.push({ id: "pac", n: "Correios PAC", d: `Em até ${t[2]} dias úteis`, v: t[0] + (g - 1) * 4, acao: "EMBALAR E POSTAR NOS CORREIOS (PAC)" }, { id: "sedex", n: "Correios SEDEX", d: `Em até ${t[3]} dias úteis`, v: t[1] + (g - 1) * 6, acao: "EMBALAR E POSTAR NOS CORREIOS (SEDEX)" }); }
+  return ops;
+}
 const app = document.getElementById("app");
 const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem("vinico_" + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("vinico_" + k, JSON.stringify(v)); } catch {} } };
 let carrinho = ls.get("carrinho", {}), usuario = ls.get("usuario", null), filtro = "Todos", termo = "", ordem = "rel";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const img = p => `produtos/${p.id}.jpg`;
+const FOTOS = window.FOTOS || {};                 // quantas fotos tratadas cada produto tem
+const nFotos = p => FOTOS[p.id] || 0;
+const img = (p, i = 1) => nFotos(p) ? `fotos/${p.id}/${Math.min(i, nFotos(p))}.webp` : `produtos/${p.id}.jpg`;
+const palco = (p, extra = "") => { const n = nFotos(p);
+  return `<span class="palco ${n ? "" : "antiga"} ${n > 1 ? "tem2" : ""} ${extra}" data-cat="${p.cat}"><span class="gar"><img class="a" src="${img(p, 1)}" alt="${esc(p.n)}" loading="lazy">${n > 1 ? `<img class="b" src="${img(p, 2)}" alt="" loading="lazy">` : ""}</span>${n > 1 ? `<span class="pts">${"<i></i>".repeat(n)}</span>` : ""}</span>`; };
+// leve inclinação da garrafa acompanhando o mouse
+document.addEventListener("mousemove", e => { const c = e.target.closest && e.target.closest(".card .palco"); if (!c) return;
+  const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5; c.style.setProperty("--ry", (x * 16).toFixed(1) + "deg"); c.style.setProperty("--rz", (x * -3).toFixed(1) + "deg"); });
 
 // ---------- idade ----------
 const idade = document.getElementById("idade");
@@ -262,7 +362,8 @@ document.getElementById("bt-conta").onclick = () => { location.hash = usuario ? 
 // ---------- páginas ----------
 const CATS = ["Todos", "Tintos", "Brancos", "Rosés", "Espumantes", "Acessórios"];
 function pgCatalogo() {
-  app.innerHTML = `<div class="cx"><div class="cab-loja"><p class="rot">Loja online</p><h1>Escolha, pague no site e <em>receba hoje</em></h1><p>Vinhos, espumantes e presentes da Vinico, com entrega em Itapema e região ou retirada na loja.</p></div>
+  app.innerHTML = `<div class="cx"><div class="cab-loja"><p class="rot">Loja online</p><h1>Escolha, pague no site e <em>receba hoje</em></h1><p>Vinhos, espumantes e presentes da Vinico, com motoboy em Itapema e região, envio para todo o Brasil ou retirada na loja.</p></div>
+  <div class="ajuda"><div><h2>Não sabe qual escolher?</h2><p>Responda três perguntas rápidas: ocasião, quantas pessoas e o seu gosto. A gente sugere o vinho e a quantidade certa.</p></div><div class="bts"><a class="btn btn-p" href="#/sugestao">Me ajuda a escolher</a><a class="btn btn-l" href="#grade" data-rolar>Já sei o que quero</a></div></div>
   <div class="filtros"><div class="chips">${CATS.map(c => `<button class="chip ${c === filtro ? "on" : ""}" data-cat="${c}">${c}</button>`).join("")}</div>
   <input class="busca" id="busca" type="search" placeholder="Buscar vinho ou uva" value="${esc(termo)}" aria-label="Buscar">
   <select class="ordem" id="ordem" aria-label="Ordenar"><option value="rel">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></div>
@@ -271,29 +372,40 @@ function pgCatalogo() {
   const desenhar = () => {
     let l = P.filter(p => (filtro === "Todos" || p.cat === filtro) && (p.n + " " + p.uva + " " + p.pais).toLowerCase().includes(termo.toLowerCase()));
     if (ordem === "menor") l = [...l].sort((a, b) => a.p - b.p); if (ordem === "maior") l = [...l].sort((a, b) => b.p - a.p);
-    document.getElementById("grade").innerHTML = l.length ? l.map(p => `<article class="card"><span class="tag-sim">Preço simulado</span><a class="foto" href="#/produto/${p.id}"><img src="${img(p)}" alt="${esc(p.n)}" loading="lazy"></a><div class="info"><p class="meta">${[p.cat === "Acessórios" ? "Presentes e acessórios" : p.uva, p.pais].filter(Boolean).join(" · ")}</p><a class="nm" href="#/produto/${p.id}">${esc(p.n)}</a><p class="preco">${brl(p.p)}</p><p class="pix">${brl(p.p * (1 - PIX_DESC))} no Pix</p><button class="add" data-add="${p.id}">Adicionar</button></div></article>`).join("") : '<p class="vazio-busca">Nada encontrado. Tente outro nome ou uva.</p>';
+    document.getElementById("grade").innerHTML = l.length ? l.map(p => `<article class="card"><span class="tag-sim">Preço simulado</span><a href="#/produto/${p.id}">${palco(p)}</a><div class="info"><p class="meta">${[p.cat === "Acessórios" ? "Presentes e acessórios" : p.uva, p.pais].filter(Boolean).join(" · ")}</p><a class="nm" href="#/produto/${p.id}">${esc(p.n)}</a><p class="preco">${brl(p.p)}</p><p class="pix">${brl(p.p * (1 - PIX_DESC))} no Pix</p><button class="add" data-add="${p.id}">Adicionar</button></div></article>`).join("") : '<p class="vazio-busca">Nada encontrado. Tente outro nome ou uva.</p>';
   };
   desenhar();
   app.querySelector(".chips").onclick = e => { const b = e.target.closest("[data-cat]"); if (!b) return; filtro = b.dataset.cat; app.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); desenhar(); };
   document.getElementById("busca").oninput = e => { termo = e.target.value; desenhar(); };
   document.getElementById("ordem").onchange = e => { ordem = e.target.value; desenhar(); };
+  app.querySelector("[data-rolar]").onclick = e => { e.preventDefault(); app.querySelector(".filtros").scrollIntoView({ behavior: "smooth" }); };
 }
 function pgProduto(id) {
   const p = porId[id]; if (!p) return pgCatalogo();
   let q = 1;
   const ficha = [["Tipo", p.cat === "Acessórios" ? "Presente e acessório" : p.cat.replace(/s$/, "")], ["Uva / estilo", p.uva], ["País", p.pais], ["Volume", p.cat === "Acessórios" ? "" : "750 ml"]].filter(x => x[1]);
-  app.innerHTML = `<div class="cx"><div class="produto"><div class="foto"><img src="${img(p)}" alt="${esc(p.n)}"></div><div>
+  app.innerHTML = `<div class="cx"><div class="produto"><div class="galeria">${palco(p, "principal")}${nFotos(p) > 1 ? `<div class="miniaturas">${Array.from({ length: nFotos(p) }, (_, i) => `<button class="${i ? "" : "on"}" data-foto="${i + 1}" aria-label="Foto ${i + 1}"><img src="${img(p, i + 1)}" alt=""></button>`).join("")}</div>` : ""}</div><div>
   <a href="#/" style="font-size:14px;color:var(--suave)">← Voltar à loja</a>
   <p class="meta" style="margin-top:22px">${esc(p.cat)}</p><h1>${esc(p.n)}</h1>
   <p class="preco">${brl(p.p)}</p><p class="cond">${brl(p.p * (1 - PIX_DESC))} no Pix ou em até 3x de ${brl(p.p / 3)} sem juros no cartão</p>
   <p class="desc">${esc(p.d)}</p>
   <div class="ficha">${ficha.map(([a, b]) => `<div><span>${a}</span><b>${esc(b)}</b></div>`).join("")}</div>
   <div class="compra"><div class="qtd-sel"><button id="qm" aria-label="Menos">−</button><span id="qv">1</span><button id="qp" aria-label="Mais">+</button></div><button class="btn btn-p" id="add-p" style="flex:1">Adicionar ao carrinho</button></div>
-  <p class="aviso-sim">Preço simulado para teste. ${p.fonte === "etiqueta" ? "Baseado na etiqueta da loja em 28/11." : "Estimado pela média de mercado."} Foto real da loja.</p>
+  <p class="aviso-sim">Preço simulado para teste. ${p.fonte === "etiqueta" ? "Baseado na etiqueta da loja em 28/11." : "Estimado pela média de mercado."} ${nFotos(p) ? "Fotos ilustrativas do produto." : "Foto real da loja."}</p>
   </div></div></div>`;
   document.getElementById("qm").onclick = () => { q = Math.max(1, q - 1); document.getElementById("qv").textContent = q; };
   document.getElementById("qp").onclick = () => { q++; document.getElementById("qv").textContent = q; };
   document.getElementById("add-p").onclick = () => { add(p.id, q); abrir(); };
+  const pr = app.querySelector(".palco.principal");
+  if (nFotos(p)) {
+    pr.insertAdjacentHTML("beforeend", '<span class="dica">Passe o mouse para ver o rótulo</span>');
+    const im = pr.querySelector("img.a"), gar = pr.querySelector(".gar");
+    pr.querySelector("img.b")?.remove(); pr.querySelector(".pts")?.remove(); pr.classList.remove("tem2");
+    pr.addEventListener("mousemove", e => { const r = pr.getBoundingClientRect(); gar.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; pr.classList.add("zoom"); });
+    pr.addEventListener("mouseleave", () => pr.classList.remove("zoom"));
+    app.querySelector(".miniaturas")?.addEventListener("click", e => { const b = e.target.closest("[data-foto]"); if (!b) return;
+      im.src = img(p, +b.dataset.foto); app.querySelectorAll(".miniaturas button").forEach(x => x.classList.toggle("on", x === b)); });
+  }
 }
 function pgEntrar(destino = "#/pedidos") {
   app.innerHTML = `<div class="cx" style="max-width:520px;padding-top:40px;padding-bottom:90px"><div class="bloco">
@@ -334,15 +446,16 @@ function pgCheckout() {
   app.innerHTML = `<div class="cx"><div class="checkout"><div>
   <div class="passos"><span class="ok">1. Carrinho</span><span class="ok">2. Entrega</span><span class="ok">3. Pagamento</span><span>4. Pronto</span></div>
   <section class="bloco"><h2>Entrega</h2><p class="sub">Comprando como ${esc(usuario.nome)} · <a href="#/sair" style="text-decoration:underline">trocar</a></p>
-  <div class="opcoes" id="fretes">${FRETES.map((f, i) => `<label class="opc"><input type="radio" name="frete" value="${f.id}" ${i === 0 ? "checked" : ""}><span><b>${f.n}</b><small>${f.d}</small></span><span class="v">${f.v ? brl(f.v) : "Grátis"}</span></label>`).join("")}</div>
+  <div class="campos"><label class="c">CEP para calcular o frete<input name="cep" inputmode="numeric" placeholder="00000-000" value="${esc(end.cep || "")}"></label><p class="sub" id="cep-info" style="align-self:end;margin:0 0 14px">Entregamos para todo o Brasil. Em Itapema e região, por motoboy.</p></div>
+  <div class="opcoes" id="fretes" style="margin-top:14px"></div>
   <div class="campos oculto" id="end" style="margin-top:18px">
-    <label class="c">CEP<input name="cep" inputmode="numeric" placeholder="88220-000" value="${esc(end.cep || "")}"></label>
     <label class="c">Número<input name="num" value="${esc(end.num || "")}"></label>
+    <label class="c">Cidade<input name="cidade" value="${esc(end.cidade || "")}"></label>
     <label class="c inteiro">Rua<input name="rua" value="${esc(end.rua || "")}"></label>
     <label class="c">Bairro<input name="bairro" value="${esc(end.bairro || "")}"></label>
     <label class="c">Complemento<input name="comp" value="${esc(end.comp || "")}"></label>
   </div></section>
-  <section class="bloco"><h2>Pagamento</h2><p class="sub">Modo teste: nada é cobrado. Na versão final, o pagamento passa pelo Mercado Pago.</p>
+  <section class="bloco"><h2>Pagamento</h2><p class="sub">Modo teste: nada é cobrado. Na versão final, o pagamento é processado pelo sistema da própria loja.</p>
   <div class="opcoes" id="pags"><label class="opc"><input type="radio" name="pag" value="pix" checked><span><b>Pix</b><small>5% de desconto · aprovação na hora</small></span></label><label class="opc"><input type="radio" name="pag" value="cartao"><span><b>Cartão de crédito</b><small>Em até 3x sem juros</small></span></label></div>
   <div class="campos oculto" id="cartao" style="margin-top:18px">
     <label class="c inteiro">Número do cartão<input name="cc" inputmode="numeric" autocomplete="off" placeholder="4111 1111 1111 1111 (teste)"></label>
@@ -355,8 +468,12 @@ function pgCheckout() {
   <p class="erro" id="erro-p"></p>
   <button class="btn btn-v btn-full" id="pagar">Pagar</button></section></div>
   <aside class="bloco resumo"><h2>Resumo</h2><div id="res"></div></aside></div></div>`;
+  let fretes = calcFretes((end.cep || "").replace(/\D/g, ""));
+  const desenharFretes = (entrega) => { const atual = app.querySelector("[name=frete]:checked")?.value, sel = entrega && fretes[1] ? fretes[1].id : fretes.some(f => f.id === atual) ? atual : (fretes[1] || fretes[0]).id;
+    document.getElementById("fretes").innerHTML = fretes.map(f => `<label class="opc"><input type="radio" name="frete" value="${f.id}" ${f.id === sel ? "checked" : ""}><span><b>${f.n}</b><small>${f.d}</small></span><span class="v">${f.v ? brl(f.v) : "Grátis"}</span></label>`).join("");
+    app.querySelectorAll("[name=frete]").forEach(r => r.onchange = resumo); };
   const val = () => {
-    const fr = FRETES.find(f => f.id === app.querySelector("[name=frete]:checked").value), pag = app.querySelector("[name=pag]:checked").value, s = subtotal(), desc = pag === "pix" ? s * PIX_DESC : 0;
+    const fr = fretes.find(f => f.id === app.querySelector("[name=frete]:checked")?.value) || fretes[0], pag = app.querySelector("[name=pag]:checked").value, s = subtotal(), desc = pag === "pix" ? s * PIX_DESC : 0;
     return { fr, pag, s, desc, total: s - desc + fr.v };
   };
   const resumo = () => {
@@ -369,18 +486,25 @@ function pgCheckout() {
       `<div class="linha-r"><span>${esc(v.fr.n)}</span><b>${v.fr.v ? brl(v.fr.v) : "Grátis"}</b></div><div class="soma total" style="margin-bottom:0"><span>Total</span><span>${brl(v.total)}</span></div>`;
     document.getElementById("pagar").textContent = v.pag === "pix" ? `Gerar Pix de ${brl(v.total)}` : `Pagar ${brl(v.total)}`;
   };
-  app.querySelectorAll("[name=frete],[name=pag]").forEach(r => r.onchange = resumo); resumo();
+  app.querySelectorAll("[name=pag]").forEach(r => r.onchange = resumo); desenharFretes(); resumo();
   const cep = app.querySelector("[name=cep]");
-  cep.oninput = () => { let d = cep.value.replace(/\D/g, "").slice(0, 8); cep.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d; };
+  let ultimoCep = "";
+  cep.oninput = () => { let d = cep.value.replace(/\D/g, "").slice(0, 8); cep.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+    if (d === ultimoCep) return; ultimoCep = d; fretes = calcFretes(d); desenharFretes(true); resumo();
+    const info = document.getElementById("cep-info");
+    if (d.length === 8) { info.textContent = "Buscando endereço…";
+      fetch(`https://viacep.com.br/ws/${d}/json/`).then(r => r.json()).then(j => { if (j.erro) { info.textContent = "CEP não encontrado. Confira os números."; return; }
+        info.textContent = `${j.localidade}/${j.uf}`; const f = (k, v) => { const el = app.querySelector(`[name=${k}]`); if (el) el.value = v || ""; };
+        f("rua", j.logradouro); f("bairro", j.bairro); f("cidade", `${j.localidade}/${j.uf}`); }).catch(() => { info.textContent = fretes[1]?.id === "motoboy" ? "Entrega por motoboy na sua região." : "Entrega pelos Correios."; }); } };
   const cc = app.querySelector("[name=cc]"); cc.oninput = () => { cc.value = cc.value.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim(); };
   const vl = app.querySelector("[name=ccval]"); vl.oninput = () => { let d = vl.value.replace(/\D/g, "").slice(0, 4); vl.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d; };
   document.getElementById("pagar").onclick = () => {
     const v = val(), er = document.getElementById("erro-p"); er.textContent = "";
     if (!document.getElementById("ok18").checked) return er.textContent = "Confirme que você tem 18 anos ou mais.";
     if (v.fr.id !== "retirar") {
-      const e = Object.fromEntries(["cep", "num", "rua", "bairro", "comp"].map(k => [k, app.querySelector(`[name=${k}]`).value.trim()]));
+      const e = Object.fromEntries(["cep", "num", "rua", "bairro", "comp", "cidade"].map(k => [k, app.querySelector(`[name=${k}]`).value.trim()]));
       if (e.cep.replace(/\D/g, "").length !== 8 || !e.rua || !e.num) return er.textContent = "Preencha CEP, rua e número para a entrega.";
-      ls.set("endereco", e);
+      ls.set("endereco", e); v.end = e;
     }
     if (v.pag === "cartao") {
       const n = cc.value.replace(/\D/g, "");
@@ -388,7 +512,7 @@ function pgCheckout() {
       if (!/^\d{2}\/\d{2}$/.test(vl.value)) return er.textContent = "Confira a validade (MM/AA).";
       if (!/^\d{3,4}$/.test(app.querySelector("[name=cccvv]").value)) return er.textContent = "Confira o CVV.";
     }
-    pedidoAtual = { num: "VIN-" + Date.now().toString().slice(-6), data: new Date().toISOString(), itens: { ...carrinho }, ...v, fr: v.fr.n, status: v.pag === "pix" ? "Aguardando Pix" : "Pago (teste)" };
+    pedidoAtual = { num: "VIN-" + Date.now().toString().slice(-6), data: new Date().toISOString(), itens: { ...carrinho }, ...v, fr: v.fr.n, acao: v.fr.acao, cliente: { nome: usuario.nome, email: usuario.email, cel: usuario.cel || "" }, status: v.pag === "pix" ? "Aguardando Pix" : "Pago (teste)" };
     if (v.pag === "pix") pgPix(); else processar();
   };
 }
@@ -403,7 +527,7 @@ function pgPix() {
   <div class="pix-box"><canvas id="qr" width="180" height="180"></canvas><div><p style="color:var(--suave);line-height:1.6">Abra o app do banco, escolha Pix e leia o QR Code, ou copie o código abaixo.</p>
   <div class="copia"><input readonly value="${codigo}" id="cod"><button class="btn btn-l" id="copiar" style="padding:10px 16px">Copiar</button></div>
   <p class="tempo" id="tempo">Este código vale por 30:00</p></div></div>
-  <p class="aviso-sim">QR Code de teste, não é um Pix de verdade. Na versão final, o Mercado Pago gera o Pix e confirma o pagamento sozinho.</p>
+  <p class="aviso-sim">QR Code de teste, não é um Pix de verdade. Na versão final, o Pix é gerado e confirmado automaticamente pelo sistema da loja.</p>
   <button class="btn btn-v btn-full" id="simular" style="margin-top:20px">Simular pagamento recebido</button></div></div>`;
   desenharQR(document.getElementById("qr"), codigo);
   document.getElementById("copiar").onclick = () => { try { navigator.clipboard.writeText(codigo); } catch {} toast("Código Pix copiado"); };
@@ -424,7 +548,18 @@ function finalizar() {
   app.innerHTML = `<div class="cx"><div class="ok-pedido"><div class="selo">✓</div><h1>Pedido confirmado</h1><p class="num">${p.num}</p>
   <p>Pagamento de ${brl(p.total)} aprovado (teste). ${p.fr === "Retirar na loja" ? "Seu pedido fica pronto na loja em até 1 hora." : "A Vinico já está separando seu pedido para entrega."} Você vai receber a confirmação por e-mail e WhatsApp.</p>
   <p style="font-size:13.5px">Lembrete: na entrega ou retirada, pode ser pedido um documento com foto.</p>
-  <div style="display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap"><a class="btn btn-l" href="#/pedidos">Meus pedidos</a><a class="btn btn-p" href="#/">Continuar comprando</a></div></div></div>`;
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap"><a class="btn btn-l" href="#/pedidos">Meus pedidos</a><a class="btn btn-p" href="#/">Continuar comprando</a></div>
+  <div class="bloco loja-recebe"><p class="rot-l">Demonstração</p><h2>Como a Vinico recebe este pedido</h2><p class="sub">Assim que o pagamento é confirmado, este resumo chega sozinho no WhatsApp e no e-mail da loja.</p>
+  <pre>${esc(resumoLoja(p))}</pre></div></div></div>`;
+}
+function resumoLoja(p) {
+  const d = new Date(p.data), e = p.end;
+  return [`NOVO PEDIDO ${p.num} · PAGO`, `${p.pag === "pix" ? "Pix" : "Cartão de crédito"} · ${brl(p.total)} · ${d.toLocaleDateString("pt-BR")} ${d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`, "",
+    `Cliente: ${p.cliente.nome}`, p.cliente.cel ? `WhatsApp: ${p.cliente.cel}` : "", `E-mail: ${p.cliente.email}`, "",
+    "Itens:", ...Object.entries(p.itens).map(([id, q]) => `  ${q}x ${porId[id]?.n || id} · ${brl((porId[id]?.p || 0) * q)}`), "",
+    `Entrega: ${p.fr} · ${p.total - p.s + p.desc > 0 ? brl(p.total - p.s + p.desc) : "grátis"}`,
+    e ? `Endereço: ${e.rua}, ${e.num}${e.comp ? " (" + e.comp + ")" : ""} · ${e.bairro} · ${e.cidade} · CEP ${e.cep}` : "Cliente retira na loja (Meia Praia, Itapema)", "",
+    `>> ${p.acao || "SEPARAR PEDIDO"}`, ">> Conferir documento com foto (maior de 18 anos) na entrega ou retirada"].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
 }
 function pgPedidos() {
   if (!usuario) return pgEntrar();
@@ -432,6 +567,93 @@ function pgPedidos() {
   app.innerHTML = `<div class="cx" style="max-width:820px;padding-top:36px;padding-bottom:90px"><div class="cab-loja" style="padding-top:0"><p class="rot">Minha conta</p><h1>Olá, <em>${esc(usuario.nome.split(" ")[0])}</em></h1><p>${esc(usuario.email)} · <a href="#/sair" style="text-decoration:underline">sair</a></p></div>
   ${ped.length ? ped.map(p => `<div class="bloco"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="color:var(--creme)">${p.num}</b><span style="color:var(--ouro);font-weight:700">${p.status}</span></div><p class="sub" style="margin:6px 0 10px">${new Date(p.data).toLocaleString("pt-BR")} · ${p.pag === "pix" ? "Pix" : "Cartão"} · ${esc(p.fr)}</p>${Object.entries(p.itens).map(([id, q]) => `<div class="linha-r" style="display:flex;justify-content:space-between;font-size:14px;color:var(--suave);padding:3px 0"><span>${q}× ${esc(porId[id]?.n || id)}</span></div>`).join("")}<p style="margin-top:10px;font-weight:700">Total ${brl(p.total)}</p></div>`).join("") : '<div class="bloco"><p class="sub" style="margin:0">Você ainda não fez pedidos.</p></div>'}
   </div>`;
+}
+
+// ---------- recomendação por ocasião (opcional) ----------
+const PERGUNTAS = [
+  { k: "ocasiao", t: "Para qual ocasião?", o: [["comemoracao", "Comemoração"], ["jantar", "Jantar a dois"], ["amigos", "Amigos e churrasco"], ["presente", "Presente"], ["diadia", "Dia a dia"]] },
+  { k: "pessoas", t: "Quantas pessoas?", o: [["2", "1 a 2"], ["4", "3 a 5"], ["8", "6 a 10"], ["15", "11 a 20"], ["25", "20 a 30"], ["40", "Mais de 30"]] },
+  { k: "gosto", t: "Vocês preferem?", o: [["seco", "Mais seco"], ["meio", "Equilibrado"], ["doce", "Mais docinho"]] },
+];
+const ROTULO = Object.fromEntries(PERGUNTAS.map(q => [q.k, Object.fromEntries(q.o.map(o => [o[0], o[1]]))]));
+let resp = ls.get("respostas", {}), passo = 0, trocas = 0;
+
+function pontuar(p, r) {
+  const c = p.cat, m = [];
+  let s = 0; const soma = (v, motivo) => { s += v; if (v >= 2 && motivo) m.push(motivo); };
+  const tab = (t) => t[c] || 0;
+  if (r.clima === "calor") soma(tab({ Tintos: -4, Brancos: 2, "Rosés": 3, Espumantes: 3 }), c === "Tintos" ? "" : "bem gelado, combina com calor");
+  if (r.clima === "frio") soma(tab({ Tintos: 4, Brancos: -1, "Rosés": -1 }) + (p.corpo === 2 ? 1 : 0), "encorpado, para noites frias");
+  if (r.clima === "ameno") soma(c === "Rosés" || c === "Tintos" ? 1 : 0);
+  if (r.hora === "dia") soma(tab({ Tintos: -2, Brancos: 2, "Rosés": 2, Espumantes: 1 }), "leve para beber de dia");
+  if (r.hora === "tarde") soma(tab({ Brancos: 1, "Rosés": 2, Espumantes: 2 }), "perfeito para o fim de tarde");
+  if (r.hora === "noite") soma(tab({ Tintos: 2, Espumantes: 1 }) + (p.corpo === 2 ? 1 : 0), "tem estrutura para a noite");
+  if (r.ocasiao === "comemoracao") soma(c === "Espumantes" ? 5 : 0, "espumante é a cara de comemoração");
+  if (r.ocasiao === "jantar") soma((c === "Tintos" ? 2 : 0) + (p.p >= 120 ? 2 : 0), "um rótulo especial para o jantar");
+  if (r.ocasiao === "amigos") soma((c === "Rosés" || c === "Espumantes" ? 2 : 0) + (p.p <= 110 ? 2 : -1), "fácil de agradar a turma");
+  if (r.ocasiao === "presente") soma(p.p >= 140 ? 4 : p.p >= 100 ? 1 : -3, "rótulo que impressiona de presente");
+  if (r.ocasiao === "diadia") soma(p.p <= 90 ? 3 : p.p > 150 ? -3 : 0, "ótimo custo para o dia a dia");
+  const alvo = { seco: 0, meio: 1, doce: 2 }[r.gosto];
+  if (alvo !== undefined) { const d = Math.abs((p.doce || 0) - alvo); s -= d * (alvo === 2 ? 3.5 : 2.5); if (!d && alvo === 2) m.push("docinho, como vocês gostam"); if (!d && alvo === 0 && c !== "Tintos") m.push("seco e refrescante"); }
+  if (r.comida && r.comida !== "nada" && (p.com || []).includes(r.comida)) soma(3, { mar: "acompanha muito bem frutos do mar", carne: "acompanha carnes e churrasco", queijo: "vai bem com queijos e tábua de frios", doce: "combina com sobremesa" }[r.comida]);
+  const v = +r.verba;
+  if (v) { const min = { 80: 0, 150: 80, 999: 150 }[v]; if (p.p > v) s -= 3 + (p.p - v) / 30; if (p.p < min) s -= 1.5; }
+  return { p, s, m };
+}
+
+function sugerir(r) {
+  const vinhos = P.filter(p => p.cat !== "Acessórios").map(p => pontuar(p, r)).sort((a, b) => b.s - a.s);
+  const n = +r.pessoas || 2, porGarrafa = 3;
+  let total = Math.max(1, Math.ceil(n / porGarrafa));
+  const esc1 = [], porCat = {};
+  // na comemoração com grupo, um espumante para o brinde vem sempre
+  if (r.ocasiao === "comemoracao" && n >= 3) { const e = vinhos.find(x => x.p.cat === "Espumantes"); if (e) { esc1.push({ ...e, papel: "Para o brinde", q: Math.max(1, Math.ceil(n / 6)) }); porCat.Espumantes = 1; } }
+  for (const x of vinhos) {
+    if (esc1.length >= 3) break;
+    if (esc1.some(y => y.p.id === x.p.id) || (porCat[x.p.cat] || 0) >= 2) continue;
+    esc1.push({ ...x, papel: esc1.length ? "Também combina" : "Nossa escolha principal" }); porCat[x.p.cat] = (porCat[x.p.cat] || 0) + 1;
+  }
+  // divide as garrafas: 1 a 2 pessoas = 1 garrafa da principal, as outras viram alternativas
+  const fixos = esc1.filter(x => x.q), livres = esc1.filter(x => !x.q);
+  let resto = Math.max(1, total - fixos.reduce((a, x) => a + x.q, 0));
+  if (n <= 2 || r.ocasiao === "presente") { livres.forEach((x, i) => { x.q = i ? 0 : (r.ocasiao === "presente" ? 1 : resto); }); }
+  else { const pesos = [.5, .3, .2].slice(0, livres.length), sp = pesos.reduce((a, b) => a + b, 0); livres.forEach((x, i) => x.q = Math.max(1, Math.round(resto * pesos[i] / sp))); }
+  // acessório que faz sentido
+  let ac = null;
+  if (r.ocasiao === "presente") ac = porId["kit-4-pecas"];
+  else if (esc1.some(x => x.q && (x.p.cat === "Espumantes" || x.p.cat === "Rosés" || x.p.cat === "Brancos")) && (r.clima === "calor" || n >= 6)) ac = porId[n >= 6 ? "champanheira" : "ice-bag"];
+  else if (esc1.some(x => x.q && x.p.cat === "Tintos" && x.p.corpo === 2) && r.ocasiao === "jantar") ac = porId["decanter"];
+  return { itens: esc1, ac, n };
+}
+
+function pgSugestao() {
+  if (passo >= PERGUNTAS.length) return pgResultado();
+  const pronto = () => PERGUNTAS.every(q => resp[q.k]);
+  app.innerHTML = `<div class="cx"><div class="quiz"><p class="passo">Me ajuda a escolher</p><h1>Três respostas e a gente sugere o vinho e a quantidade.</h1>
+  ${PERGUNTAS.map(q => `<div class="grupo" data-k="${q.k}"><h2>${q.t}</h2><div class="ops">${q.o.map(([v, t]) => `<button class="op ${resp[q.k] === v ? "on" : ""}" data-v="${v}"><b>${t}</b></button>`).join("")}</div></div>`).join("")}
+  <div class="nav"><a href="#/">← Voltar à loja</a><button class="btn btn-p" id="ver" ${pronto() ? "" : "disabled"}>Ver sugestão</button></div></div></div>`;
+  app.querySelectorAll(".grupo").forEach(g => g.onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return;
+    resp[g.dataset.k] = b.dataset.v; ls.set("respostas", resp); g.querySelectorAll(".op").forEach(x => x.classList.toggle("on", x === b)); document.getElementById("ver").disabled = !pronto(); });
+  document.getElementById("ver").onclick = () => { passo = PERGUNTAS.length; scrollTo(0, 0); pgResultado(); };
+}
+
+function pgResultado() {
+  const { itens, ac, n } = sugerir(resp), comQ = itens.filter(x => x.q), alt = itens.filter(x => !x.q);
+  const linhas = [...comQ.map(x => [x.p, x.q]), ...(ac ? [[ac, 1]] : [])], total = linhas.reduce((a, [p, q]) => a + p.p * q, 0);
+  const garrafas = comQ.reduce((a, x) => a + x.q, 0);
+  const usados = new Set(); const frase = (x) => { const todos = [...new Set(x.m)], novos = todos.filter(f => !usados.has(f)); const m = (novos.length ? novos : todos).slice(0, 2); m.forEach(f => usados.add(f)); return m.length ? m[0][0].toUpperCase() + m.join(" e ").slice(1) + "." : esc(x.p.d); };
+  const cartao = (x, papel, q, porque) => `<article class="sug"><a href="#/produto/${x.id}">${palco(x)}</a><div><p class="papel">${papel}</p><h3><a href="#/produto/${x.id}">${esc(x.n)}</a></h3><p class="porque">${porque}</p></div>
+    <div class="lado"><p class="q">${q ? `${q} ${q > 1 ? "garrafas" : (x.cat === "Acessórios" ? "unidade" : "garrafa")}` : "Alternativa"}</p><p class="v">${brl(x.p * (q || 1))}</p>${q ? "" : `<button class="alt" data-add="${x.id}">Adicionar</button>`}</div></article>`;
+  const wa = encodeURIComponent(`Olá! Vim pelo site e usei o "Me ajuda a escolher": ${ROTULO.ocasiao[resp.ocasiao] || "ocasião"}, ${ROTULO.pessoas[resp.pessoas] || ""} pessoas. A sugestão foi: ${linhas.map(([p, q]) => `${q}x ${p.n}`).join(", ")}. Podem me ajudar?`);
+  app.innerHTML = `<div class="cx"><div class="sug-cab"><p class="rot">Sugestão da Vinico</p>
+  <h1>${esc(ROTULO.ocasiao[resp.ocasiao] || "Sua seleção")}${resp.pessoas ? `, ${esc(ROTULO.pessoas[resp.pessoas]).toLowerCase()} pessoas` : ""}</h1>
+  <p>${resp.gosto ? `Vinhos ${esc(ROTULO.gosto[resp.gosto]).toLowerCase()}. ` : ""}${garrafas > 1 ? `Calculamos ${garrafas} garrafas, cerca de uma garrafa para cada três pessoas.` : ""}</p></div>
+  <div class="sug-lista">${comQ.map(x => cartao(x.p, x.papel, x.q, frase(x))).join("")}${ac ? cartao(ac, "Para acompanhar", 1, esc(ac.d)) : ""}${alt.map(x => cartao(x.p, "Outra opção", 0, frase(x))).join("")}</div>
+  <div class="sug-total"><div><span class="t">${brl(total)}</span><small>${brl(total * (1 - PIX_DESC))} no Pix</small></div>
+  <div class="bts"><button class="btn btn-l" id="refazer">Refazer perguntas</button><a class="btn btn-l" target="_blank" rel="noopener" href="https://wa.me/5547996701109?text=${wa}">Falar no WhatsApp</a><button class="btn btn-p" id="add-tudo">Adicionar tudo ao carrinho</button></div></div>
+  <p class="sug-nota">Sugestão automática feita a partir das suas respostas. Você pode trocar qualquer item no carrinho, ou pedir ajuda à equipe pelo WhatsApp.</p></div>`;
+  document.getElementById("add-tudo").onclick = () => { linhas.forEach(([p, q]) => { carrinho[p.id] = (carrinho[p.id] || 0) + q; }); salvar(); renderGaveta(); abrir(); toast("Sugestão adicionada ao carrinho"); };
+  document.getElementById("refazer").onclick = () => { passo = 0; scrollTo(0, 0); pgSugestao(); };
 }
 
 // ---------- rotas ----------
@@ -442,11 +664,12 @@ function rota() {
   else if (r === "checkout") pgCheckout();
   else if (r === "entrar") pgEntrar();
   else if (r === "pedidos") pgPedidos();
+  else if (r === "sugestao") { if (a !== "ver") passo = 0; pgSugestao(); }
   else if (r === "sair") { usuario = null; ls.set("usuario", null); atualizarConta(); location.hash = "#/"; }
   else pgCatalogo();
 }
 app.addEventListener("click", e => { const b = e.target.closest("[data-add]"); if (b) add(b.dataset.add); });
-addEventListener("hashchange", rota);
+addEventListener("hashchange", () => { fechar(); rota(); });
 atualizarQtd(); atualizarConta(); rota();
 })();
 </script>
