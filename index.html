@@ -9,46 +9,78 @@
 <meta name="theme-color" content="#5c0b26">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Sacramento&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--fundo:#f7f3ef;--branco:#fff;--tinta:#2a1219;--suave:#7a6a6e;--linha:#ebe2dc;--vinho:#5c0b26;--vinho2:#7a1234;--rosa:#f2b6c9;--ouro:#b8894a;--verde:#13844a;--erro:#c62f3a;--serif:"Libre Baskerville",Georgia,serif;--sacola:360px;--gut:16px}
+:root{--h-topo:96px;--noite:#14040a;--creme:#f6eee6;--rosa-c:#f2b6c9;--linha-e:rgba(201,164,106,.28);--mao:"Sacramento",cursive;--fundo:#f7f3ef;--branco:#fff;--tinta:#2a1219;--suave:#7a6a6e;--linha:#ebe2dc;--vinho:#5c0b26;--vinho2:#7a1234;--rosa:#f2b6c9;--ouro:#b8894a;--verde:#13844a;--erro:#c62f3a;--serif:"Libre Baskerville",Georgia,serif;--sacola:360px;--gut:16px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--fundo);scroll-padding-top:120px}
+html{background:var(--fundo);scroll-padding-top:150px}
 body{font-family:Lato,system-ui,sans-serif;color:var(--tinta);background:var(--fundo);-webkit-font-smoothing:antialiased;min-height:100vh}
 a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--vinho);outline-offset:2px}
 .oculto{display:none!important}
 
-.faixa-teste{background:var(--vinho);color:#f6e6ec;text-align:center;font:700 11.5px Lato;letter-spacing:.04em;padding:6px 12px}
-.topo{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
-.topo .in{max-width:1280px;margin:0 auto;padding:0 var(--gut);height:62px;display:flex;align-items:center;gap:14px}
-.marca{display:flex;align-items:center;gap:10px;flex:none}
-.marca img{width:38px;height:38px;border-radius:50%}
-.marca b{font:700 17px var(--serif);color:var(--vinho)}
-.busca{flex:1;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:8px;background:var(--fundo);border:1px solid var(--linha);border-radius:10px;padding:0 12px;height:42px}
+.faixa-teste{background:#c9a46a;color:#2a1219;text-align:center;font:700 11.5px/1.3 Lato;letter-spacing:.04em;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo{position:fixed;left:0;right:0;top:0;z-index:30;transition:background .35s,box-shadow .35s}
+.topo .in{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px);height:70px;display:flex;align-items:center;gap:22px}
+.topo.solido{background:rgba(20,4,10,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linha-e)}
+.marca{display:flex;align-items:center;gap:11px;flex:none;color:var(--creme)}
+.marca img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.marca b{display:block;font:700 20px/1 var(--serif)}
+.marca span span{display:block;font:400 20px/1 var(--mao);color:var(--rosa-c)}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;color:var(--creme)}
+.nav a{opacity:.85}.nav a:hover{opacity:1}
+.btn-topo{display:flex;align-items:center;gap:8px;border:1px solid rgba(246,238,230,.5);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;color:var(--creme)}
+.btn-topo:hover{background:var(--creme);color:var(--vinho)}
+@media (max-width:900px){.nav{display:none}.btn-topo{margin-left:auto}}
+body.interna{padding-top:var(--h-topo)}
+@media (max-width:560px){:root{--h-topo:93px}.faixa-teste{font-size:10.5px}}
+
+/* capa com vídeo (igual ao site) */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:var(--noite)}
+.fundo{position:absolute;inset:0;z-index:-1;background:#000}
+.fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.fundo video.ativo{opacity:1}
+.fundo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,4,10,.85) 0%,rgba(20,4,10,.45) 45%,rgba(20,4,10,.1) 75%),linear-gradient(180deg,rgba(20,4,10,.6) 0%,transparent 25%,transparent 55%,var(--noite) 100%)}
+.hero-txt{max-width:1280px;margin:0 auto;width:100%;padding:130px clamp(16px,4vw,48px) 36px}
+.hero .fio{display:flex;align-items:center;gap:14px;font:700 12px Lato;letter-spacing:.3em;text-transform:uppercase;color:#c9a46a}
+.hero .fio::before{content:"";width:44px;height:1px;background:currentColor}
+.hero h1{font:400 clamp(40px,6vw,86px)/1.04 var(--serif);color:var(--creme);margin-top:20px;max-width:15ch;animation:sobe 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 em{font-style:italic;color:var(--rosa-c)}
+.hero .script{font:400 clamp(34px,4vw,52px)/1 var(--mao);color:var(--rosa-c);margin-top:6px}
+.hero .sub{font-size:clamp(16px,1.4vw,18.5px);line-height:1.6;color:#e7d8d2;max-width:540px;margin-top:18px;font-weight:300}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .btn{border-radius:999px;padding:15px 24px}
+.btn-claro{background:var(--creme);color:var(--vinho)}
+.btn-linha{border:1px solid rgba(246,238,230,.45);color:var(--creme)}
+@keyframes sobe{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+.cards3{max-width:1280px;margin:0 auto;width:100%;padding:0 clamp(16px,4vw,48px)}
+.cards3 .grade{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--linha-e);background:rgba(28,7,16,.82);backdrop-filter:blur(10px)}
+.cards3 a{padding:20px 24px 22px;border-left:1px solid var(--linha-e);color:var(--creme);transition:background .25s}
+.cards3 a:first-child{border-left:0}.cards3 a:hover{background:rgba(242,182,201,.06)}
+.cards3 .n{font:700 11px Lato;letter-spacing:.14em;color:#c9a46a}
+.cards3 b{display:block;font:400 19px/1.2 var(--serif);margin-top:8px}
+.cards3 span.d{display:block;font-size:13.5px;color:#c4b0b5;margin-top:6px;font-weight:300;line-height:1.45}
+@media (max-width:760px){.hero-txt{padding-bottom:26px}.hero .fundo::before{background:linear-gradient(180deg,rgba(20,4,10,.6) 0%,rgba(20,4,10,.2) 30%,rgba(20,4,10,.55) 62%,var(--noite) 100%)}
+  .cards3{padding:0}.cards3 .grade{grid-template-columns:1fr;border-left:0;border-right:0}.cards3 a{border-left:0;border-top:1px solid var(--linha-e);padding:13px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}.cards3 a:first-child{border-top:0}.cards3 b{margin:0;font-size:16px}.cards3 span.d{grid-column:2;margin:0;font-size:13px}}
+
+/* loja */
+.loja{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.loja-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:44px 0 6px}
+.loja-cab .rot{font-size:11.5px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
+.loja-cab h2{font:400 clamp(28px,3.4vw,42px)/1.15 var(--serif);margin-top:8px}
+.loja-cab h2 em{color:var(--vinho)}
+.loja-cab p{color:var(--suave);font-size:15px;margin-top:6px}
+.busca{display:flex;align-items:center;gap:8px;background:var(--branco);border:1px solid var(--linha);border-radius:10px;padding:0 12px;height:46px;width:min(380px,100%)}
 .busca svg{width:18px;height:18px;color:var(--suave);flex:none}
 .busca input{border:0;background:none;outline:0;width:100%;font-size:15px}
-.lk{font-size:14px;font-weight:700;color:var(--vinho);white-space:nowrap}
-@media (max-width:640px){.marca b{display:none}.lk.longo{display:none}}
-
-.pagina{max-width:1280px;margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1fr) var(--sacola);gap:28px;align-items:start}
-@media (max-width:1023px){.pagina{grid-template-columns:minmax(0,1fr)}}
-
-/* capa da loja */
-.capa{margin-top:16px;border-radius:14px;overflow:hidden;background:var(--branco);border:1px solid var(--linha)}
-.capa .img{height:170px;background:#2a1219 url(capa.jpg) center/cover}
-.capa .dados{display:flex;gap:16px;align-items:flex-end;padding:0 20px 16px}
-.capa .logo{width:84px;height:84px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.15);flex:none;margin-top:-42px}
-.capa h1{font:700 24px/1.2 var(--serif);color:var(--tinta)}
-.capa .end{font-size:13.5px;color:var(--suave);margin-top:4px}
-.capa .infos{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 18px}
-.capa .infos span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--fundo);border-radius:999px;padding:7px 12px}
-.capa .infos i{width:7px;height:7px;border-radius:50%;background:var(--verde)}
-@media (max-width:640px){.capa{border-radius:0;margin:0 calc(var(--gut)*-1);border-left:0;border-right:0}.capa .img{height:130px}.capa .logo{width:70px;height:70px;margin-top:-34px}.capa h1{font-size:20px}.capa .dados{padding:0 16px 14px}.capa .infos{padding:0 16px 16px}}
 
 /* abas de categoria */
-.abas{position:sticky;top:62px;z-index:20;background:var(--fundo);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:14px 0 10px;margin-top:6px;border-bottom:1px solid var(--linha)}
+.barra-abas{position:sticky;top:var(--h-topo);z-index:20;background:var(--fundo);display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--linha);margin-top:14px}
+.abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 10px;flex:1;min-width:0}
+.bt-sacola{flex:none;display:flex;align-items:center;gap:8px;background:var(--vinho);color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px}
+.bt-sacola .n{background:rgba(255,255,255,.22);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+@media (max-width:760px){.bt-sacola{display:none}}
 .abas::-webkit-scrollbar{display:none}
 .abas a{white-space:nowrap;font-size:14.5px;font-weight:700;color:var(--suave);padding:9px 14px;border-radius:999px}
 .abas a.on{background:var(--vinho);color:#fff}
@@ -64,21 +96,21 @@ img{display:block;max-width:100%}
 .secao{padding-top:26px}
 .secao h2{font:700 20px var(--serif);margin-bottom:4px}
 .secao .sub{font-size:13.5px;color:var(--suave);margin-bottom:12px}
-.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:760px){.lista{grid-template-columns:1fr;gap:0;background:var(--branco);border:1px solid var(--linha);border-radius:12px;overflow:hidden}}
-.item{display:flex;gap:14px;align-items:stretch;background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:14px;text-align:left;width:100%;transition:box-shadow .2s,border-color .2s;position:relative}
-.item:hover{border-color:#dcc9cf;box-shadow:0 6px 18px -10px rgba(92,11,38,.35)}
-@media (max-width:760px){.item{border:0;border-radius:0;border-bottom:1px solid var(--linha)}.lista .item:last-child{border-bottom:0}}
-.item .tx{flex:1;min-width:0;display:flex;flex-direction:column}
-.item .nm{font-size:15.5px;font-weight:700;line-height:1.3}
-.item .ds{font-size:13.5px;color:var(--suave);line-height:1.45;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.item .pr{margin-top:auto;padding-top:10px;font-size:16px;font-weight:700}
-.item .pr small{font-weight:400;color:var(--verde);font-size:12.5px;margin-left:6px}
-.item .ft{width:112px;height:112px;flex:none;border-radius:10px;position:relative}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+@media (max-width:560px){.lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.item{display:flex;flex-direction:column;background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:10px;text-align:left;width:100%;transition:box-shadow .2s,border-color .2s,transform .2s;position:relative}
+.item:hover{border-color:#dcc9cf;box-shadow:0 10px 24px -14px rgba(92,11,38,.45);transform:translateY(-2px)}
+.item .ft{width:100%;aspect-ratio:1/1;border-radius:10px;position:relative;display:block}
 .ft>.palco{position:absolute;inset:0}
+.item .tx{display:flex;flex-direction:column;flex:1;padding:10px 4px 2px}
+.item .nm{font-size:15px;font-weight:700;line-height:1.3}
+.item .ds{font-size:13px;color:var(--suave);line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .pr{margin-top:auto;padding-top:10px;font-size:17px;font-weight:900}
+.item .pr small{display:block;font-weight:400;color:var(--verde);font-size:12.5px}
+.item .mais{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:var(--vinho);color:#fff;box-shadow:0 4px 12px rgba(92,11,38,.35);display:grid;place-items:center;font-size:22px;line-height:1;font-weight:700;z-index:2}
+.item .qtd-no{position:absolute;left:16px;top:16px;min-width:24px;height:24px;border-radius:12px;background:var(--vinho);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;padding:0 7px;z-index:3}
+@media (max-width:560px){.item{padding:8px}.item .nm{font-size:14px}.item .ds{display:none}.item .pr{font-size:15.5px}.item .mais{width:32px;height:32px}}
 .sug .ft{position:relative}
-.item .mais{position:absolute;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;background:var(--branco);color:var(--vinho);box-shadow:0 2px 8px rgba(0,0,0,.18);display:grid;place-items:center;font-size:22px;line-height:1;font-weight:700;z-index:2}
-.item .qtd-no{position:absolute;left:-6px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--vinho);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;padding:0 6px;z-index:2}
 
 /* foto do produto: garrafa sem fundo sobre luz suave */
 .palco{position:relative;display:block;overflow:hidden;border-radius:inherit;background:radial-gradient(70% 60% at 50% 45%,var(--brilho,#f6ece4) 0%,#efe6df 100%)}
@@ -87,22 +119,22 @@ img{display:block;max-width:100%}
 .palco .gar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 8px rgba(60,20,30,.22));transition:opacity .4s}
 .palco .gar img.b{opacity:0}
 .palco.cheia .gar{inset:0}.palco.cheia .gar img{object-fit:cover;filter:none}
-.item:hover .palco .gar{transform:translateY(-3px) rotate(-2deg)}
+.item:hover .palco .gar{transform:translateY(-4px) rotate(-2deg)}
 .item:hover .palco.tem2 .gar img.a{opacity:0}.item:hover .palco.tem2 .gar img.b{opacity:1}
 .palco.cheia .gar{transform:none!important}
 
-/* Instagram com botão de comprar */
-.posts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,230px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
-.post{scroll-snap-align:start;background:var(--branco);border:1px solid var(--linha);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.post img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.post .cab{display:flex;align-items:center;gap:8px;padding:9px 10px;font-size:12.5px;font-weight:700}
-.post .cab img{width:24px;height:24px;border-radius:50%;aspect-ratio:1}
-.post .rod{padding:10px;display:flex;flex-direction:column;gap:8px;margin-top:auto}
-.post .rod p{font-size:13.5px;line-height:1.35}
-.post .rod .btn{padding:10px 12px;font-size:14px}
+/* Instagram compacto, no fim */
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (max-width:760px){.insta{grid-template-columns:repeat(3,1fr);gap:6px}}
+.insta .post{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1/1;background:#ddd;display:block}
+.insta .post img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.insta .post:hover img{transform:scale(1.05)}
+.insta .post .bt{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(255,255,255,.95);color:var(--vinho);border-radius:8px;padding:7px 4px;font-size:12.5px;font-weight:900;text-align:center}
+.insta .post .vl{position:absolute;left:6px;top:6px;background:var(--vinho);color:#fff;border-radius:6px;padding:3px 7px;font-size:11.5px;font-weight:700}
 
 /* sacola */
-.sacola{position:sticky;top:78px;margin-top:16px;background:var(--branco);border:1px solid var(--linha);border-radius:14px;display:flex;flex-direction:column;max-height:calc(100vh - 96px)}
+.sacola{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:52;background:var(--branco);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:-10px 0 40px rgba(0,0,0,.18)}
+.sacola.on{transform:none}
 .sacola .cab{padding:16px 18px 12px;border-bottom:1px solid var(--linha)}
 .sacola .cab small{display:block;font-size:12.5px;color:var(--suave)}
 .sacola .cab b{font:700 18px var(--serif)}
@@ -121,20 +153,13 @@ img{display:block;max-width:100%}
 .soma{display:flex;justify-content:space-between;font-size:14px;color:var(--suave);margin-bottom:6px}
 .soma.tot{font-size:17px;font-weight:900;color:var(--tinta);margin:10px 0 14px}
 .soma.pix{color:var(--verde)}
-@media (max-width:1023px){
-  .sacola{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;z-index:52;border-radius:16px 16px 0 0;max-height:85vh;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.2)}
-  .sacola.on{transform:none}
-  .sacola .fechar{display:grid!important}
-}
-.sacola .fechar{display:none;position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--fundo);place-items:center;font-size:20px}
-.barra-sacola{display:none}
-@media (max-width:1023px){
-  .barra-sacola{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;background:var(--vinho);color:#fff;border-radius:12px;padding:14px 16px;font-weight:700;box-shadow:0 10px 30px -8px rgba(92,11,38,.6);transform:translateY(160%);transition:transform .3s}
-  .barra-sacola.on{transform:none}
-  .barra-sacola .n{background:rgba(255,255,255,.2);border-radius:6px;padding:2px 8px;font-size:13px}
-  .barra-sacola .t{margin-left:auto}
-  body{padding-bottom:90px}
-}
+@media (max-width:760px){.sacola{top:auto;left:0;width:auto;max-height:88vh;border-radius:16px 16px 0 0;transform:translateY(105%)}.sacola.on{transform:none}}
+.sacola .fechar{display:grid;position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--fundo);place-items:center;font-size:20px}
+.barra-sacola{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;background:var(--vinho);color:#fff;border-radius:14px;padding:14px 18px;font-weight:700;box-shadow:0 12px 30px -8px rgba(92,11,38,.6);transform:translateY(180%);transition:transform .3s;min-width:300px}
+.barra-sacola.on{transform:none}
+.barra-sacola .n{background:rgba(255,255,255,.2);border-radius:6px;padding:2px 8px;font-size:13px}
+.barra-sacola .t{margin-left:auto}
+@media (max-width:760px){.barra-sacola{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-width:0}body{padding-bottom:84px}}
 
 /* botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:13px 18px;font-weight:700;font-size:15px;transition:background .2s,transform .15s;white-space:nowrap}
@@ -250,14 +275,14 @@ footer a{text-decoration:underline}
 </style>
 </head>
 <body>
-<div class="faixa-teste">PRÉVIA DE TESTE · preços simulados · nenhum pagamento é cobrado</div>
-<header class="topo"><div class="in">
-  <a class="marca" href="#/"><img src="logo.jpg" alt=""><b>Vinico Adega</b></a>
-  <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="busca" type="search" placeholder="Buscar vinho, uva ou tábua" aria-label="Buscar"></label>
-  <a class="lk longo" href="#/pedidos">Meus pedidos</a>
+<header class="topo" id="topo"><div class="faixa-teste">PRÉVIA DE TESTE · preços simulados · nada é cobrado</div><div class="in">
+  <a class="marca" href="#/"><img src="logo.jpg" alt=""><span><b>Vinico</b><span>wine house</span></span></a>
+  <nav class="nav"><a href="#/" data-ir="loja">Vinhos</a><a href="#/" data-ir="sec-Tábuas">Tábuas</a><a href="#/sugestao">Me ajuda a escolher</a><a href="#/pedidos">Meus pedidos</a></nav>
+  <a class="btn-topo" href="https://wa.me/5547996701109?text=Ol%C3%A1%2C%20Vinico!%20Vim%20pelo%20site." target="_blank" rel="noopener">WhatsApp</a>
 </div></header>
 
 <main id="app"></main>
+<aside class="sacola" id="sacola" aria-label="Sacola"></aside>
 
 <footer>
   <b>Vinico Adega</b> · Rua 284, Centro Comercial Nicole Reis, sala 21 · Meia Praia, Itapema, SC ·
@@ -326,7 +351,8 @@ function htmlSacola() {
 function desenharSacola() {
   const el = document.getElementById("sacola"); if (el) el.innerHTML = htmlSacola();
   const n = totalItens(), b = document.getElementById("barra-sacola");
-  b.classList.toggle("on", n > 0 && !location.hash.match(/checkout|pix|pedido/));
+  b.classList.toggle("on", n > 0 && !!document.getElementById("vitrine") && (scrollY > innerHeight * .6 || innerWidth <= 760));
+  const bn = document.getElementById("bt-n"); if (bn) { bn.textContent = n; document.getElementById("bt-t").textContent = n ? "· " + brl(subtotal()) : ""; }
   document.getElementById("bs-n").textContent = n; document.getElementById("bs-t").textContent = brl(subtotal());
 }
 const marcarQtds = () => document.querySelectorAll(".item[data-id]").forEach(it => { const q = sacola[it.dataset.id] || 0; let b = it.querySelector(".qtd-no");
@@ -335,11 +361,13 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-mais],[data-menos],[data-acao]"); if (!t) return;
   if (t.dataset.mais) { sacola[t.dataset.mais]++; salvar(); }
   if (t.dataset.menos) { const id = t.dataset.menos; if (--sacola[id] <= 0) delete sacola[id]; salvar(); }
+  if (t.dataset.acao === "abrir-sacola") abrirSacola();
   if (t.dataset.acao === "fechar-sacola") document.getElementById("sacola").classList.remove("on"), veu.classList.remove("on");
 });
 const veu = document.getElementById("veu");
-const abrirSacola = () => { document.getElementById("sacola")?.classList.add("on"); veu.classList.add("on"); };
-document.getElementById("barra-sacola").onclick = () => { if (document.getElementById("sacola")) abrirSacola(); else { location.hash = "#/"; setTimeout(abrirSacola, 60); } };
+const abrirSacola = () => { desenharSacola(); document.getElementById("sacola").classList.add("on"); veu.classList.add("on"); };
+document.getElementById("barra-sacola").onclick = abrirSacola;
+addEventListener("scroll", () => { const b = document.getElementById("barra-sacola"), quer = totalItens() > 0 && !!document.getElementById("vitrine") && (scrollY > innerHeight * .6 || innerWidth <= 760); if (b.classList.contains("on") !== quer) b.classList.toggle("on", quer); }, { passive: true });
 veu.onclick = () => { fecharJanela(); document.getElementById("sacola")?.classList.remove("on"); veu.classList.remove("on"); };
 
 // ---------- janela do produto ----------
@@ -381,39 +409,83 @@ const POSTS = [
   { f: "ig/p07.jpg", t: "Degustação privada na Vinico.", wa: "Olá! Vim pelo site e quero saber sobre a degustação privada." },
   { f: "ig/p09.jpg", t: "Tábuas para eventos e confraternizações.", wa: "Olá! Vim pelo site e quero um orçamento de tábuas para evento." },
 ];
-const cartao = p => `<button class="item" data-id="${p.id}" type="button"><span class="tx"><span class="nm">${esc(p.n)}</span><span class="ds">${esc(p.d)}</span><span class="pr">${brl(p.p)}<small>${brl(p.p * (1 - PIX_DESC))} no Pix</small></span></span><span class="ft">${palco(p)}<span class="mais" data-add="${p.id}" aria-label="Adicionar">+</span></span></button>`;
+const cartao = p => `<button class="item" data-id="${p.id}" type="button"><span class="ft">${palco(p)}<span class="mais" data-add="${p.id}" aria-label="Adicionar">+</span></span><span class="tx"><span class="nm">${esc(p.n)}</span><span class="ds">${esc(p.d)}</span><span class="pr">${brl(p.p)}<small>${brl(p.p * (1 - PIX_DESC))} no Pix</small></span></span></button>`;
 function pgLoja() {
-  app.innerHTML = `<div class="pagina"><div>
-  <section class="capa"><div class="img" role="img" aria-label="Vinho sendo servido"></div><div class="dados"><img class="logo" src="logo.jpg" alt=""><div><h1>Vinico Adega</h1><p class="end">Meia Praia, Itapema · vinhos, espumantes e tábuas</p></div></div>
-  <div class="infos"><span><i></i>Motoboy em Itapema e região</span><span>Envio para todo o Brasil</span><span>Retirada grátis na loja</span><span>5% off no Pix</span></div></section>
-  <nav class="abas" id="abas"><a href="#sec-posts" data-sec="sec-posts">Destaques</a>${SECOES.map(([c, t]) => `<a href="#sec-${c}" data-sec="sec-${c}">${t}</a>`).join("")}</nav>
-  <a class="ajuda" href="#/sugestao"><span class="ic">✦</span><span><b>Não sabe qual escolher?</b><small>Responda 3 perguntas e a gente sugere o vinho e a quantidade.</small></span><span class="btn btn-r">Me ajuda</span></a>
-  <div id="vitrine"></div></div>
-  <aside class="sacola" id="sacola" aria-label="Sacola"></aside></div>`;
-  desenharVitrine(); desenharSacola();
-  app.querySelector("#abas").onclick = e => { const a = e.target.closest("[data-sec]"); if (!a) return; e.preventDefault(); document.getElementById(a.dataset.sec)?.scrollIntoView({ behavior: "smooth" }); };
+  app.innerHTML = `<section class="hero" id="inicio">
+    <div class="fundo" aria-hidden="true"><video id="v1" autoplay muted playsinline webkit-playsinline preload="auto" poster="midia/poster-servindo.jpg"></video><video id="v2" muted playsinline webkit-playsinline preload="none"></video></div>
+    <div class="hero-txt"><p class="fio">Adega · Meia Praia, Itapema</p><h1>Uma experiência para cada <em>brinde</em></h1><p class="script">wine house</p>
+      <p class="sub">Vinhos, espumantes, tábuas e presentes. Escolha aqui, pague no site e receba em casa ou retire na loja.</p>
+      <div class="acoes"><a class="btn btn-claro" href="#/" data-ir="loja">Ver os vinhos</a><a class="btn btn-linha" href="#/sugestao">Me ajuda a escolher</a><a class="btn btn-linha" href="https://www.ifood.com.br/delivery/itapema-sc/vinico-adega-castelo-branco/" target="_blank" rel="noopener">Peça pelo iFood</a></div></div>
+    <div class="cards3"><div class="grade">
+      <a href="#/" data-ir="loja"><span class="n">01</span><b>Escolha</b><span class="d">Mais de 40 rótulos, tábuas e presentes, com foto e preço</span></a>
+      <a href="#/" data-ir="loja"><span class="n">02</span><b>Pague no site</b><span class="d">Pix com 5% de desconto ou cartão em até 3x</span></a>
+      <a href="#/" data-ir="loja"><span class="n">03</span><b>Receba</b><span class="d">Motoboy em Itapema e região, envio para o Brasil ou retirada na loja</span></a>
+    </div></div></section>
+  <div class="loja" id="loja">
+    <div class="loja-cab"><div><p class="rot">Loja online</p><h2>O que vamos <em>brindar</em> hoje?</h2><p>Toque no + para adicionar à sacola.</p></div>
+      <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="busca" type="search" placeholder="Buscar vinho, uva ou tábua" aria-label="Buscar" value="${esc(termo)}"></label></div>
+    <div class="barra-abas"><nav class="abas" id="abas">${SECOES.map(([c, t]) => `<a href="#sec-${c}" data-sec="sec-${c}">${t}</a>`).join("")}</nav>
+      <button class="bt-sacola" type="button" data-acao="abrir-sacola">Sacola <span class="n" id="bt-n">0</span><span id="bt-t"></span></button></div>
+    <a class="ajuda" href="#/sugestao"><span class="ic">✦</span><span><b>Não sabe qual escolher?</b><small>Responda 3 perguntas e a gente sugere o vinho e a quantidade.</small></span><span class="btn btn-r">Me ajuda</span></a>
+    <div id="vitrine"></div>
+    <section class="secao" id="sec-insta"><h2>Do nosso Instagram</h2><p class="sub">Gostou de alguma tábua? Toque para comprar.</p><div class="insta">${POSTS.map(x => { const p = x.id && porId[x.id];
+      return p ? `<button class="post" type="button" data-add="${p.id}"><img src="${x.f}" alt="${esc(x.t)}" loading="lazy"><span class="bt">Comprar</span><span class="vl">${brl(p.p)}</span></button>`
+               : `<a class="post" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(x.wa)}"><img src="${x.f}" alt="${esc(x.t)}" loading="lazy"><span class="bt">Pedir</span><span class="vl">WhatsApp</span></a>`; }).join("")}</div></section>
+  </div>`;
+  desenharVitrine(); desenharSacola(); iniciarVideo();
+  app.querySelector("#abas").onclick = e => { const a = e.target.closest("[data-sec]"); if (!a) return; e.preventDefault(); irPara(a.dataset.sec); };
+  document.getElementById("busca").oninput = e => { termo = e.target.value; desenharVitrine(); };
   observarAbas();
 }
+const irPara = id => { const el = document.getElementById(id); if (!el) return; const y = el.getBoundingClientRect().top + scrollY - (id === "loja" ? 80 : 160); scrollTo({ top: y, behavior: "smooth" }); };
+document.addEventListener("click", e => { const a = e.target.closest("[data-ir]"); if (!a) return; e.preventDefault();
+  if (!document.getElementById("vitrine")) { location.hash = "#/"; setTimeout(() => irPara(a.dataset.ir), 80); } else irPara(a.dataset.ir); });
 function desenharVitrine() {
   const v = document.getElementById("vitrine"); if (!v) return;
   const t = termo.trim().toLowerCase(), filtra = p => !t || (p.n + " " + p.uva + " " + p.pais + " " + p.cat).toLowerCase().includes(t);
-  const posts = t ? "" : `<section class="secao" id="sec-posts"><h2>Do nosso Instagram</h2><p class="sub">Viu no Instagram? Compre direto daqui.</p><div class="posts">${POSTS.map(x => { const p = x.id && porId[x.id];
-    return `<article class="post"><div class="cab"><img src="logo.jpg" alt="">vinico_adega</div><img src="${x.f}" alt="${esc(x.t)}" loading="lazy"><div class="rod"><p>${esc(x.t)}</p>${p ? `<button class="btn btn-p" data-add="${p.id}">Comprar · ${brl(p.p)}</button>` : `<a class="btn btn-l" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(x.wa)}">Pedir pelo WhatsApp</a>`}</div></article>`; }).join("")}</div></section>`;
   const secs = SECOES.map(([c, tit, sub]) => { const l = P.filter(p => p.cat === c && filtra(p)); return l.length ? `<section class="secao" id="sec-${c}"><h2>${tit}</h2><p class="sub">${sub}</p><div class="lista">${l.map(cartao).join("")}</div></section>` : ""; }).join("");
-  v.innerHTML = posts + (secs || `<p class="secao" style="color:var(--suave)">Nada encontrado para "${esc(termo)}". Tente outro nome ou uva.</p>`);
+  v.innerHTML = secs || `<p class="secao" style="color:var(--suave)">Nada encontrado para "${esc(termo)}". Tente outro nome ou uva.</p>`;
   marcarQtds();
 }
-let obs;
+// vídeos de fundo, os mesmos do site (giram em sequência)
+function iniciarVideo() {
+  const v = [document.getElementById("v1"), document.getElementById("v2")]; if (!v[0]) return;
+  const desktop = matchMedia("(min-width:980px)").matches, reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const C = { taca: ["midia/taca-vertical-sd.mp4", "midia/poster-taca.jpg"], servindo: ["midia/servindo-sd.mp4", "midia/poster-servindo.jpg"], tacas: ["midia/tacas-sd.mp4", "midia/poster-tacas.jpg"] };
+  const clipes = desktop ? [C.servindo, C.tacas] : [C.taca, C.servindo, C.tacas];
+  v.forEach(el => { el.muted = true; el.defaultMuted = true; el.playsInline = true; el.loop = false; });
+  v[0].poster = clipes[0][1]; v[0].classList.add("ativo");
+  if (reduz) return;
+  const CENA = 6, VEL = 1.25;
+  const carregar = (el, c) => { el.muted = true; if (!el.src.endsWith(c[0])) { el.src = c[0]; el.poster = c[1]; el.preload = "auto"; el.load(); } };
+  const tocar = el => { el.muted = true; el.playbackRate = VEL; const p = el.play(); return p ? p : Promise.resolve(); };
+  let i = 0, at = 0, trocando = false;
+  const destravar = () => { const a = v[at]; if (a && a.paused && a.src) tocar(a).catch(() => {}); };
+  ["touchstart", "click", "scroll"].forEach(ev => addEventListener(ev, destravar, { once: true, passive: true }));
+  carregar(v[0], clipes[0]); tocar(v[0]).catch(() => {});
+  const preparar = () => carregar(v[1 - at], clipes[(i + 1) % clipes.length]);
+  const troca = () => { if (trocando || !v[0].isConnected) return; trocando = true; const p = 1 - at, n = (i + 1) % clipes.length;
+    carregar(v[p], clipes[n]); v[p].currentTime = 0;
+    tocar(v[p]).then(() => { const velho = v[at]; v[p].classList.add("ativo"); velho.classList.remove("ativo"); at = p; i = n; trocando = false; setTimeout(() => velho.pause(), 1000); })
+      .catch(() => { v[at].currentTime = 0; tocar(v[at]).catch(() => {}); trocando = false; }); };
+  v.forEach(el => { el.addEventListener("timeupdate", () => { if (el !== v[at] || !el.duration) return; const fim = Math.min(CENA, el.duration - .3); if (fim - el.currentTime < 3) preparar(); if (el.currentTime >= fim) troca(); }); el.addEventListener("ended", () => { if (el === v[at]) troca(); }); });
+}
+// topo transparente sobre o vídeo, sólido ao rolar ou nas outras páginas
+const topo = document.getElementById("topo");
+const topoSolido = () => topo.classList.toggle("solido", scrollY > 40 || !document.getElementById("inicio"));
+addEventListener("scroll", topoSolido, { passive: true });
 function observarAbas() {
-  obs?.disconnect(); const abas = [...document.querySelectorAll("#abas a")];
-  obs = new IntersectionObserver(en => { en.forEach(x => { if (x.isIntersecting) { abas.forEach(a => a.classList.toggle("on", a.dataset.sec === x.target.id)); const on = abas.find(a => a.classList.contains("on")); on?.scrollIntoView({ block: "nearest", inline: "center" }); } }); }, { rootMargin: "-130px 0px -65% 0px" });
-  document.querySelectorAll(".secao[id]").forEach(s => obs.observe(s));
+  const abas = [...document.querySelectorAll("#abas a")]; let ultima = "";
+  const marcar = () => { const secs = [...document.querySelectorAll(".secao[id]")]; if (!secs.length || !document.getElementById("abas")) return;
+    let atual = secs[0].id; for (const sc of secs) if (sc.getBoundingClientRect().top <= 160) atual = sc.id; if (atual === "sec-insta") atual = "sec-Acessórios";
+    if (atual === ultima) return; ultima = atual; abas.forEach(a => a.classList.toggle("on", a.dataset.sec === atual));
+    const on = abas.find(a => a.dataset.sec === atual), bar = document.getElementById("abas"); if (on && bar) bar.scrollTo({ left: on.offsetLeft - bar.clientWidth / 2 + on.clientWidth / 2, behavior: "smooth" }); };
+  removeEventListener("scroll", window.__marcarAbas || (() => {})); window.__marcarAbas = marcar; addEventListener("scroll", marcar, { passive: true }); marcar();
 }
 app.addEventListener("click", e => {
   const a = e.target.closest("[data-add]"); if (a) { e.stopPropagation(); add(a.dataset.add); return; }
   const it = e.target.closest(".item[data-id]"); if (it) abrirProduto(it.dataset.id);
 });
-document.getElementById("busca").oninput = e => { termo = e.target.value; if (!document.getElementById("vitrine")) { location.hash = "#/"; } else { desenharVitrine(); observarAbas(); } };
 
 // ---------- me ajuda a escolher (3 perguntas) ----------
 const PERGUNTAS = [
@@ -611,6 +683,7 @@ function rota() {
   else if (r === "sugestao") { scrollTo(0, 0); pgSugestao(); }
   else if (r === "pedidos") { scrollTo(0, 0); pgPedidos(); }
   else { if (!document.getElementById("vitrine")) { scrollTo(0, 0); pgLoja(); } if (r === "produto" && porId[a]) abrirProduto(a); }
+  document.body.classList.toggle("interna", !document.getElementById("inicio")); topoSolido();
   desenharSacola();
 }
 addEventListener("hashchange", rota);
