@@ -34,6 +34,11 @@ window.PRODUTOS = [
   { id: "cavalieri-reali", n: "Cavalieri Reali Rosé Brut", cat: "Espumantes", pais: "Itália", uva: "Espumante rosé", p: 89, fonte: "mercado", corpo: 0, doce: 0, com: ["mar"], d: "Espumante rosé italiano, para brindar." },
   { id: "dada-7-rose", n: "Dadá 7 Sweet Rosé", cat: "Espumantes", pais: "Argentina", uva: "Espumante doce", p: 79, fonte: "mercado", corpo: 0, doce: 2, com: ["doce"], d: "Espumante rosé doce da Finca Las Moras. Leve e divertido." },
   { id: "casa-perini-moscatel", n: "Casa Perini Moscatel", cat: "Espumantes", pais: "Brasil", uva: "Moscatel", p: 69, fonte: "mercado", corpo: 0, doce: 2, com: ["doce"], d: "Moscatel espumante da Serra Gaúcha, doce e aromático." },
+  // Tábuas (fotos reais do Instagram da Vinico)
+  { id: "tabua-dois", n: "Tábua para dois", cat: "Tábuas", pais: "", uva: "Serve 2 pessoas", p: 149, fonte: "simulado", foto: "ig/q-p06.jpg", d: "Frios, queijos, frutas e pastas montados na hora. A medida certa para um jantar a dois com vinho." },
+  { id: "tabua-frutas", n: "Tábua de frutas", cat: "Tábuas", pais: "", uva: "Serve 4 a 6 pessoas", p: 159, fonte: "simulado", foto: "ig/q-p10.jpg", d: "Frutas frescas e coloridas, cortadas na hora. Leve, perfeita para acompanhar espumante." },
+  { id: "tabua-flores", n: "Tábua com flores e figos", cat: "Tábuas", pais: "", uva: "Serve 4 pessoas", p: 219, fonte: "simulado", foto: "ig/q-p03.jpg", d: "Frios em rosas, figos, queijos, azeitonas e flores. Já chega pronta para presentear." },
+  { id: "tabua-grande", n: "Tábua grande de frios", cat: "Tábuas", pais: "", uva: "Serve 8 a 10 pessoas", p: 329, fonte: "simulado", foto: "ig/q-p01.jpg", d: "Frios, queijos, frutas, pães e castanhas, montada para receber os amigos." },
   // Presentes e acessórios
   { id: "mumm-kit", n: "Champagne G.H. Mumm + 2 taças", cat: "Acessórios", pais: "França", uva: "Champagne", p: 562, fonte: "etiqueta", d: "Kit presente com Champagne G.H. Mumm Grand Cordon Brut e duas taças." },
   { id: "saca-rolha-eletrico", n: "Saca-rolha elétrico", cat: "Acessórios", pais: "", uva: "", p: 313, fonte: "etiqueta", d: "Abre a garrafa com um toque. Recarregável." },
