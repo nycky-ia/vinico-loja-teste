@@ -423,7 +423,7 @@ function abrirProduto(id) {
   <p class="preco">${brl(p.p)}</p><p class="cond">${brl(p.p * (1 - PIX_DESC))} no Pix · ou 3x de ${brl(p.p / 3)} sem juros</p>
   <p class="ds">${esc(p.d)}</p>
   ${ficha.length ? `<dl class="tec">${ficha.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>` : ""}
-  <p class="aviso">Preço simulado para teste${p.fonte === "etiqueta" ? ", com base na etiqueta da loja" : ""}.${p.foto ? " Foto do Instagram da Vinico." : " Foto ilustrativa."}</p>
+  <p class="aviso">Preço simulado para teste${p.fonte === "etiqueta" ? ", com base na etiqueta da loja" : p.fonte === "ifood" ? ", com base no preço do iFood da loja" : ""}.${p.foto ? " Foto do Instagram da Vinico." : " Foto ilustrativa."}</p>
   <div class="acao"><div class="qt"><button data-q="-1" aria-label="Menos">−</button><span id="jq">1</span><button data-q="1" aria-label="Mais">+</button></div><button class="btn btn-p" id="j-add"><span>Adicionar</span><span id="j-tot">${brl(p.p)}</span></button></div></div>`;
   janela.classList.add("on"); veu.classList.add("on");
   janela.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { q = Math.max(1, q + +b.dataset.q); janela.querySelector("#jq").textContent = q; janela.querySelector("#j-tot").textContent = brl(p.p * q); });

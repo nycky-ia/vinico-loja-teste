@@ -1,0 +1,49 @@
+nome_ifood,categoria,preco_ifood,situacao,id_site,obs
+Vinho Argentino Angelica Zapata Cabernet Franc 750ml,Vinhos tintos,"200,00",fora,,sem foto boa da garrafa certa
+Vinho Tinto Malbec Malbec Dv Catena 750ml,Vinhos tintos,"195,00",adicionado,dv-catena-malbec,
+Vinho Tinto Angélica Zapata Malbec 750ml,Vinhos tintos,"240,00",ja_no_site,angelica-zapata,"angelica-zapata (site R$ 329, iFood R$ 240)"
+Vinho Argentino Gran Enemigo Gualtallary 750ml,Vinhos tintos,"390,00",ja_no_site,gran-enemigo,gran-enemigo (mesmo preço)
+vinho tinto malbec argentino Catena Zapata 750ml,Vinhos tintos,"1.080,00",fora,,nome vago no iFood (R$ 1.080); não dá para confirmar qual rótulo
+Rutini Dominio Malbec 2024,Vinhos tintos,"250,00",fora,,"nome vago, rótulo não identificado"
+Vinho Tinto Alma Negra Garrafa 750ml,Vinhos tintos,"210,00",adicionado,alma-negra,
+Codici Masserie Primitivo Di Manduria Doc 2015 750ml,Vinhos Tinto,"192,00",fora,,"só achei foto do Codici Primitivo comum, não do Masserie"
+Vho Ur Tannat Bodega Garzon Estate Tto 750ml,Vinhos Tinto,"124,00",adicionado,garzon-tannat,
+Vinho Argentino Malbec La Linda 750ml,Vinhos Tinto,"145,00",adicionado,la-linda-malbec,
+Vinho Argentino Tinto Malbec Deltanque Mosquita Muerta 310ml,Vinhos Tinto,"43,00",fora,,garrafa pequena 310 ml
+Vinho Argentino Tinto Select Malbec Norton 750ml,Vinhos Tinto,"90,00",fora,,não achei foto do Select
+Vinho Argentino Trapiche Vineyards Malbec 750ml,Vinhos Tinto,"85,00",adicionado,trapiche-malbec,
+Vinho Atlántico Sur Reserve Tannat 750ml,Vinhos Tinto,"153,00",adicionado,atlantico-sur-tannat,
+Vinho Branco Classic Sauvignon Blanc Ave Rosa 750ml,Vinhos Branco,"60,00",fora,,sem foto boa
+Vinho Branco Regional Alentejano Góis 750ml,Vinhos Branco,"65,00",fora,,sem foto boa
+Vinho Portugues Alcube Ligeiro Branco 750Ml,Vinhos Branco,"65,00",fora,,sem foto boa
+Vinho Bianco Puglia Codici 750ml,Vinhos Branco,"69,00",fora,,sem foto boa
+Vinho Chileno Toldos Chardonnay Vina Ravanal 750ml,Vinhos Branco,"70,00",adicionado,toldos-chardonnay,
+Vinho Cordero Con Piel de Lobo Torrontes 750ml,Vinhos Branco,"71,00",fora,,não achei foto do Torrontés
+Vinho Verde Português Ciconia Garrafa 750ml,Vinhos Branco,"72,00",fora,,"nome confuso (Ciconia é do Alentejo, não Vinho Verde)"
+V.Esp. M.Torres Vina Esmeralda Rosé 750ml,Vinhos Rosé,"97,00",ja_no_site,vina-esmeralda,vina-esmeralda (mesmo preço)
+Vho Ur Bodega Garzon Pinot Noir Rose 750ml,Vinhos Rosé,"124,00",ja_no_site,garzon-estate-rose?,garzon-estate-rose? (site R$ 124 = iFood; Reserva no site R$ 114)
+Vh Rose Arg Seco Perro Callejero Gf 750Ml,Vinhos Rosé,"116,00",fora,,não achei foto desse rosé
+Vinho Rose Português Lisbonita 750ml,Vinhos Rosé,"76,00",fora,,sem foto boa
+Vinho Fra Gem Pays Doc Rosé 750ml,Vinhos Rosé,"178,00",fora,,rótulo não identificado
+Vinho La Jovem Rosado 750ml,Vinhos Rosé,"195,00",fora,,rótulo não identificado
+Vinho Mediterranico Ner. Mascalese/Syrah Terre Siciliane 750ml,Vinhos Rosé,"106,00",ja_no_site,mediterranico-rose,mediterranico-rose (mesmo preço)
+Espumante Calvet Celebration Brut Rosé 750ml,Espumantes,"120,00",adicionado,calvet-rose,
+Espumante Casa Perini Moscatel 750ml,Espumantes,"79,00",ja_no_site,casa-perini-moscatel,"casa-perini-moscatel (site R$ 69, iFood R$ 79)"
+Espumante Cava Esp. Codorniú Classico Brut Rose 750ml,Espumantes,"99,00",adicionado,codorniu-rose,
+Espumante Codorniu Clasico Brut 200ml,Espumantes,"40,00",fora,,garrafa pequena 200 ml
+Espumante Demi Sec Cristal Edition Casa Perini 750ml,Espumantes,"96,00",fora,,só achei foto pequena e de baixa qualidade
+Espumante Don Guerino Lumen Brut Branco 750ml,Espumantes,"178,00",fora,,não achei foto do Lumen
+Espumante Don Guerino Lumen Brut Rosé 750ml,Espumantes,"178,00",fora,,não achei foto do Lumen
+Coquetel Capel Sour Pisco Sour 700ml,"Cachaças, Licores & Destilados.","120,00",fora_nao_vinho,,
+Vodka Absolut Vanilla 750ml,"Cachaças, Licores & Destilados.","165,00",fora_nao_vinho,,
+Vodka Absolut Citron 750ml,"Cachaças, Licores & Destilados.","182,00",fora_nao_vinho,,
+Vodka Absolut Raspberri 750ml,"Cachaças, Licores & Destilados.","166,00",fora_nao_vinho,,
+Gin London Dry Tanqueray 750 Ml,"Cachaças, Licores & Destilados.","242,00",fora_nao_vinho,,
+Gin Beefeater Pink 700ml,"Cachaças, Licores & Destilados.","195,00",fora_nao_vinho,,
+Vodka Destilada Aromatizada Tabasco Absolut 750ml,"Cachaças, Licores & Destilados.","164,00",fora_nao_vinho,,
+Azeitona Preta Sem Caroço La Pastina 360g,Outros,"32,00",fora_nao_vinho,,
+Azeitona Verde Recheada com Pimentão La Pastina 235g,Outros,"20,00",fora_nao_vinho,,
+Azeitona Verde Sem Caroço La Pastina 150g,Outros,"20,00",fora_nao_vinho,,
+Bruschetta La Pastina Tomate Seco Embalagem 140g,Outros,"25,00",fora_nao_vinho,,
+Mix Vegetais Na Brasa La Pastina 225g,Outros,"31,00",fora_nao_vinho,,
+Molho Italiano Pesto Genovese La Pastina 190g,Outros,"25,00",fora_nao_vinho,,
